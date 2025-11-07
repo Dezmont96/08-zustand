@@ -23,4 +23,15 @@
   background-color: #444;
 }
 
+.SidebarNotes-module__RSw1fa__active {
+  color: #fff;
+  background-color: #0d6efd;
+  border-radius: 4px;
+}
+
+.SidebarNotes-module__RSw1fa__active:hover {
+  color: #fff;
+  background-color: #0b5ed7;
+}
+
 /*# sourceMappingURL=app_notes_filter_%40sidebar_SidebarNotes_module_746a5b77.css.map*/

@@ -2,6 +2,7 @@ module.exports = [
 "[project]/app/notes/filter/@sidebar/SidebarNotes.module.css [app-rsc] (css module)", ((__turbopack_context__) => {
 
 __turbopack_context__.v({
+  "active": "SidebarNotes-module__RSw1fa__active",
   "menuItem": "SidebarNotes-module__RSw1fa__menuItem",
   "menuLink": "SidebarNotes-module__RSw1fa__menuLink",
   "menuList": "SidebarNotes-module__RSw1fa__menuList",

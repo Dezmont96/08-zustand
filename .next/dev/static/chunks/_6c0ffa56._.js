@@ -2,6 +2,7 @@
 "[project]/lib/api.ts [app-client] (ecmascript)", ((__turbopack_context__) => {
 "use strict";
 
+///lib/api.ts
 __turbopack_context__.s([
     "createNote",
     ()=>createNote,

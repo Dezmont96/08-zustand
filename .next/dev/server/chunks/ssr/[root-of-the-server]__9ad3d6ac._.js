@@ -68,6 +68,7 @@ module.exports = mod;
 "[project]/lib/api.ts [app-rsc] (ecmascript)", ((__turbopack_context__) => {
 "use strict";
 
+///lib/api.ts
 __turbopack_context__.s([
     "createNote",
     ()=>createNote,
@@ -156,10 +157,11 @@ __turbopack_context__.n(__TURBOPACK__imported__module__$5b$project$5d2f$app$2f$n
 "[project]/app/notes/filter/[...slug]/page.tsx [app-rsc] (ecmascript)", ((__turbopack_context__) => {
 "use strict";
 
-// app/notes/filter/[...slug]/page.tsx
 __turbopack_context__.s([
     "default",
-    ()=>NotesPage
+    ()=>NotesPage,
+    "generateMetadata",
+    ()=>generateMetadata
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$tanstack$2f$query$2d$core$2f$build$2f$modern$2f$hydration$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/@tanstack/query-core/build/modern/hydration.js [app-rsc] (ecmascript)");
@@ -171,6 +173,23 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$app$2f$notes$2f$filter$2f5b2
 ;
 ;
 ;
+async function generateMetadata({ params }) {
+    const { slug } = await params;
+    const category = slug?.[0] === 'all' ? 'All Notes' : slug?.[0] || 'Notes';
+    const capitalizedCategory = category.charAt(0).toUpperCase() + category.slice(1);
+    return {
+        title: `Notes: ${capitalizedCategory}`,
+        description: `Browse and manage notes under the ${capitalizedCategory} category.`,
+        openGraph: {
+            title: `Notes: ${capitalizedCategory}`,
+            description: `Browse and manage notes under the ${capitalizedCategory} category.`,
+            url: `/notes/filter/${slug?.[0] || 'all'}`,
+            images: [
+                'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg'
+            ]
+        }
+    };
+}
 async function NotesPage({ params }) {
     const { slug } = await params;
     const categoryId = slug?.[0] === 'all' ? undefined : slug?.[0];
@@ -194,12 +213,12 @@ async function NotesPage({ params }) {
             initialTag: categoryId || 'all'
         }, void 0, false, {
             fileName: "[project]/app/notes/filter/[...slug]/page.tsx",
-            lineNumber: 25,
+            lineNumber: 44,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/app/notes/filter/[...slug]/page.tsx",
-        lineNumber: 24,
+        lineNumber: 43,
         columnNumber: 5
     }, this);
 }

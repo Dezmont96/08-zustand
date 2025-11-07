@@ -7,27 +7,23 @@ import Loader from '@/components/Loader/Loader';
 import ErrorMessage from '@/components/ErrorMessage/ErrorMessage';
 import css from './NoteDetails.module.css';
 
-
 const NoteDetailsClient = () => {
   const params = useParams();
   const id = Array.isArray(params.id) ? params.id[0] : params.id;
 
   const {
-  data: note,
-  isLoading,
-  isError,
-} = useQuery({
-  queryKey: ['notes', id],
-  queryFn: () => fetchNoteById(id!),
-  enabled: !!id,
-  refetchOnMount: false,
-});
-
+    data: note,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ['note', id],
+    queryFn: () => fetchNoteById(id!),
+    enabled: !!id,
+  });
 
   if (isLoading) {
     return <Loader />;
   }
-
 
   if (isError || !note) {
     return <ErrorMessage>Something went wrong. Could not find the note.</ErrorMessage>;
@@ -38,6 +34,7 @@ const NoteDetailsClient = () => {
       <div className={css.item}>
         <div className={css.header}>
           <h2>{note.title}</h2>
+          <span className={css.tag}>{note.tag}</span>
         </div>
         <p className={css.content}>{note.content}</p>
         <p className={css.date}>

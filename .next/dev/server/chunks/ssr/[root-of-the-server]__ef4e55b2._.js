@@ -90,6 +90,7 @@ module.exports = mod;
 "[project]/lib/api.ts [app-rsc] (ecmascript)", ((__turbopack_context__) => {
 "use strict";
 
+///lib/api.ts
 __turbopack_context__.s([
     "createNote",
     ()=>createNote,
@@ -196,7 +197,6 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$app$2f40$modal$2f282e29$note
 ;
 ;
 async function NoteModalPage({ params }) {
-    // 2. Додаємо `await` для отримання значення з Promise
     const { id } = await params;
     const queryClient = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$tanstack$2f$query$2d$core$2f$build$2f$modern$2f$queryClient$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["QueryClient"]();
     try {
@@ -216,12 +216,12 @@ async function NoteModalPage({ params }) {
             noteId: id
         }, void 0, false, {
             fileName: "[project]/app/@modal/(.)notes/[id]/page.tsx",
-            lineNumber: 30,
+            lineNumber: 28,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/app/@modal/(.)notes/[id]/page.tsx",
-        lineNumber: 29,
+        lineNumber: 27,
         columnNumber: 5
     }, this);
 }

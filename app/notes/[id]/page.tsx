@@ -5,19 +5,40 @@ import {
 } from '@tanstack/react-query';
 import { fetchNoteById } from '@/lib/api';
 import NoteDetailsClient from './NoteDetails.client';
+import type { Metadata } from 'next';
 
 interface NoteDetailsPageProps {
-  params: Promise<{ id: string }>;
+  params: { id: string };
+}
+
+export async function generateMetadata({ params }: NoteDetailsPageProps): Promise<Metadata> {
+  try {
+    const note = await fetchNoteById(params.id);
+    const description = note.content ? note.content.substring(0, 155) : 'No additional content.';
+    return {
+      title: note.title,
+      description,
+      openGraph: {
+        title: note.title,
+        description,
+        url: `/notes/${params.id}`,
+        images: ['https://ac.goit.global/fullstack/react/notehub-og-meta.jpg'],
+      },
+    };
+  } catch (error) {
+    return {
+      title: 'Note Not Found',
+      description: 'The requested note could not be found.',
+    };
+  }
 }
 
 export default async function NoteDetailsPage({ params }: NoteDetailsPageProps) {
-  const resolvedParams = await params;
-  const { id } = resolvedParams;
-  
+  const { id } = params;
   const queryClient = new QueryClient();
 
   await queryClient.prefetchQuery({
-    queryKey: ['notes', id],
+    queryKey: ['note', id],
     queryFn: () => fetchNoteById(id),
   });
 

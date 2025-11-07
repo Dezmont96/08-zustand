@@ -98,6 +98,7 @@ module.exports = mod;
 "[project]/lib/api.ts [app-ssr] (ecmascript)", ((__turbopack_context__) => {
 "use strict";
 
+///lib/api.ts
 __turbopack_context__.s([
     "createNote",
     ()=>createNote,
